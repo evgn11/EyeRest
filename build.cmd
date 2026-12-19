@@ -7,9 +7,10 @@ if not exist out mkdir out
 if not exist out exit /b 1
 
 set "COMMON=/nologo /codepage:65001 /optimize+ /platform:anycpu"
-set "APP=/r:System.Drawing.dll /r:System.Windows.Forms.dll /resource:EyeRest.ico,EyeRest.EyeRest.ico Program.cs TimerEngine.cs Illustration.cs Routine.cs Voice.cs"
+set "APP=/r:System.Drawing.dll /r:System.Windows.Forms.dll /resource:EyeRest.ico,EyeRest.EyeRest.ico"
+set "SOURCES=Program.cs TimerEngine.cs Illustration.cs Routine.cs Voice.cs"
 for %%F in (audio\*.wav) do call :resource "%%F"
-"%CSC%" %COMMON% %APP% /target:winexe /win32icon:EyeRest.ico /out:out\EyeRest.exe
+"%CSC%" %COMMON% /target:winexe /win32icon:EyeRest.ico /out:out\EyeRest.exe %APP% %SOURCES%
 if errorlevel 1 exit /b 1
 if /i not "%~1"=="test" exit /b 0
 
@@ -17,7 +18,7 @@ if /i not "%~1"=="test" exit /b 0
 if errorlevel 1 exit /b 1
 out\TimerTests.exe
 if errorlevel 1 exit /b 1
-"%CSC%" %COMMON% %APP% /main:EyeRest.WindowTests /out:out\WindowTests.exe tests\WindowTests.cs
+"%CSC%" %COMMON% /main:EyeRest.WindowTests /out:out\WindowTests.exe %APP% %SOURCES% tests\WindowTests.cs
 if errorlevel 1 exit /b 1
 out\WindowTests.exe
 exit /b %errorlevel%
