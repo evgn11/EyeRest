@@ -13,7 +13,7 @@ jobs:
     runs-on: windows-2022
     timeout-minutes: 25
     permissions:
-      contents: read
+      contents: write
       actions: read
       security-events: write
     steps:
@@ -44,3 +44,15 @@ jobs:
           path: out/EyeRest.exe
           if-no-files-found: error
           retention-days: 14
+
+      - name: Publish executable to GitHub Releases
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="build-${GITHUB_RUN_NUMBER}-${GITHUB_RUN_ATTEMPT}"
+          gh release create "$tag" out/EyeRest.exe \
+            --target "$GITHUB_SHA" \
+            --title "EyeRest $tag" \
+            --notes "Automated build from main (${GITHUB_SHA})."
