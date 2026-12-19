@@ -1,0 +1,9 @@
+*.exe
+*.zip
+*.pdb
+/out/
+/bin/
+/obj/
+.vs/
+*.user
+*.suo
